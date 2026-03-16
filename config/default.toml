@@ -1,0 +1,26 @@
+[exchange]
+network = "testnet" # "testnet" or "mainnet"
+
+[strategy]
+min_funding_rate = 0.0001      # 0.01%/hr minimum to enter
+min_persistence_hours = 6      # Hours funding must stay elevated
+exit_threshold = 0.0           # Exit if funding drops below this
+max_pairs = 5                  # Max concurrent positions
+lookback_window_hours = 72     # Hours of history for prediction
+rebalance_interval_hours = 4   # How often to rotate capital
+
+[risk]
+max_position_usd = 10000
+max_total_exposure_usd = 50000
+max_pairs = 5
+max_margin_usage = 0.70
+margin_warning = 0.50
+auto_deleverage_at = 0.80
+funding_flip_exit = true
+max_hourly_loss_usd = 500
+max_daily_loss_usd = 2000
+max_consecutive_losses = 3
+max_correlated_exposure = 0.60
+
+[telegram]
+enabled = false

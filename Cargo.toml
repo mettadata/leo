@@ -1,0 +1,56 @@
+[package]
+name = "leo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json"] }
+
+# WebSocket client
+tokio-tungstenite = { version = "0.26", features = ["native-tls"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rmp-serde = "1"
+
+# Ethereum wallet / EIP-712 signing
+alloy = { version = "1", features = ["dyn-abi", "sol-types", "signer-local"] }
+
+# SQLite
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Config
+toml = "0.8"
+
+# Decimal math
+rust_decimal = { version = "1", features = ["serde-str"] }
+rust_decimal_macros = "1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Errors
+thiserror = "2"
+
+# Environment variables
+dotenvy = "0.15"
+
+# URL handling
+url = "2"
+
+# Futures utilities
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
+wiremock = "0.6"
+tempfile = "3"
