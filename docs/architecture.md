@@ -150,3 +150,15 @@ Everything targets testnet. Mainnet requires an explicit config flag.
 ### 5. Structured logging with tracing
 
 Every order, signal, and risk event is logged with full context for post-mortem analysis.
+
+### 6. Exchange abstraction (future)
+
+Initially built directly against Hyperliquid. When a second exchange is needed (e.g., Binance for cross-exchange funding arb), extract an `Exchange` trait and move Hyperliquid-specific code into `exchange/hyperliquid/`. Strategy, execution, and risk layers work against the trait — exchange-agnostic.
+
+```
+exchange/
+├── mod.rs                 # Exchange trait
+├── types.rs               # Shared types
+├── hyperliquid/           # Hyperliquid implementation
+└── binance/               # Binance implementation (future)
+```

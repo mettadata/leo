@@ -110,8 +110,23 @@ Ordered steps from zero to live trading. Each step builds on the previous.
 
 **Deliverable:** Leo trading live on Hyperliquid.
 
+## Step 9: Multi-Exchange Support
+
+**Goal:** Add a second exchange (e.g., Binance) for cross-exchange funding arb.
+
+- [ ] Extract `Exchange` trait from Hyperliquid client
+- [ ] Move Hyperliquid-specific code into `exchange/hyperliquid/`
+- [ ] Implement Binance connector (`exchange/binance/`)
+- [ ] Implement cross-exchange funding rate comparison
+- [ ] Add cross-exchange position tracking to risk layer
+- [ ] Test on testnet (both exchanges)
+- [ ] Deploy with small capital on both venues
+
+**Deliverable:** Leo arbitraging funding rate differentials across exchanges.
+
 ## Timeline Estimate
 
 Steps 1-4 can be done without any exchange account or capital — pure development and analysis.
 Steps 5-7 require a Hyperliquid testnet wallet.
 Step 8 requires real capital and a mainnet wallet.
+Step 9 requires accounts and capital on both exchanges.
